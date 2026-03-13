@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:18-alpine
+    restart: always
+    # set shared memory limit when using docker compose
+    shm_size: 128mb
+    environment:
+      POSTGRES_PASSWORD: MyGoodPassword
+
+    volumes:
+     - "./db_init_scripts:/docker-entrypoint-initdb.d"
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.5.5 
+    container: keycloak
+    ports: 127.0.0.1:8080:8080 
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin 
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin 
+
+    command: start-dev
